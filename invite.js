@@ -43,7 +43,7 @@
     setMessage('Opening the apartment guide', 'Loading the encrypted file…');
 
     try {
-      const response = await fetch('guide.aes', {signal:request.signal, referrerPolicy:'no-referrer'});
+      const response = await fetch('guide-houses-2027.aes', {signal:request.signal, referrerPolicy:'no-referrer'});
       if (!response.ok) throw new Error('Missing guide');
       const encrypted = new Uint8Array(await response.arrayBuffer());
       const base64 = invitation[1].replace(/-/g, '+').replace(/_/g, '/') + '=';
