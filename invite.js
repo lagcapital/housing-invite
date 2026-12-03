@@ -81,7 +81,7 @@
       const rawKey = Uint8Array.from(atob(base64), character => character.charCodeAt(0));
       session.key = await crypto.subtle.importKey('raw', rawKey, 'AES-GCM', false, ['decrypt']);
       const fast = typeof DecompressionStream === 'function';
-      const source = fast ? 'guide-fast-2027.aes' : 'guide-houses-2027.aes';
+      const source = fast ? 'guide-fast-2027-r2.aes' : 'guide-houses-2027.aes';
       const decrypted = await decryptFile(source, session.key, session.controller.signal);
       const data = fast
         ? await new Response(new Blob([decrypted]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
